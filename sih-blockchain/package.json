@@ -1,0 +1,34 @@
+{
+  "name": "sih-blockchain",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "test:solidity": "hardhat test solidity",
+    "test:nodejs": "hardhat test nodejs",
+    "compile": "hardhat build",
+    "deploy:besu": "hardhat run scripts/deploy-besu.ts --network besu",
+    "besu:generate": "bash blockchain/scripts/generate-network.sh",
+    "besu:setup": "bash blockchain/scripts/setup-nodes.sh",
+    "besu:up": "docker compose --env-file blockchain/network.env -f blockchain/docker-compose.yml up -d",
+    "besu:down": "docker compose -f blockchain/docker-compose.yml down",
+    "besu:logs": "docker compose -f blockchain/docker-compose.yml logs -f"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.1.8",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@types/node": "^22.20.1",
+    "forge-std": "github:foundry-rs/forge-std#v1.16.2",
+    "hardhat": "^3.15.0",
+    "typescript": "~6.0.3",
+    "viem": "^2.56.0"
+  },
+  "type": "module",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  }
+}

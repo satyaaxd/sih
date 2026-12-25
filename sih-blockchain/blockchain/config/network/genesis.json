@@ -1,0 +1,19 @@
+{
+  "config" : {
+    "chainId" : 2026,
+    "berlinBlock" : 0,
+    "qbft" : {
+      "blockperiodseconds" : 2,
+      "epochlength" : 30000,
+      "requesttimeoutseconds" : 4
+    }
+  },
+  "nonce" : "0x0",
+  "timestamp" : "0x0",
+  "gasLimit" : "0x1fffffffffffff",
+  "difficulty" : "0x1",
+  "mixHash" : "0x63746963616c206275696c646572",
+  "coinbase" : "0x0000000000000000000000000000000000000000",
+  "alloc" : { },
+  "extraData" : "0xf87aa00000000000000000000000000000000000000000000000000000000000000000f85494050ae12df38f6357af2578a6680d2d2cbd24fe7194f9d87b2c80560faf61520f41c19a98217cee3b1d940d6223f28c4aaadaccafeec1cd7c1b38f476ab0a94644902c575f14d9d9e486a8a6141754895babd4ac080c0"
+}

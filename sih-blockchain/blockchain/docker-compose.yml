@@ -1,0 +1,153 @@
+services:
+  besu-node1:
+    image: hyperledger/besu:25.7.0
+    container_name: besu-node1
+    hostname: besu-node1
+    volumes:
+      - ./genesis.json:/genesis/genesis.json:ro
+      - ./node1/data:/data
+    ports:
+      - "8545:8545"
+      - "30303:30303"
+    networks:
+      - qbft-network
+    environment:
+      BESU_OPTS: "-Xmx512m"
+    command:
+      - --data-path=/data
+      - --genesis-file=/genesis/genesis.json
+      - --network-id=2026
+      - --rpc-http-enabled
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8545
+      - --rpc-http-api=ETH,NET,WEB3,QBFT,ADMIN,TXPOOL
+      - --rpc-http-cors-origins=*
+      - --host-allowlist=*
+      - --p2p-enabled=true
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30303
+      - --min-gas-price=0
+      - --profile=ENTERPRISE
+      - --logging=INFO
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8545'",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  besu-node2:
+    image: hyperledger/besu:25.7.0
+    container_name: besu-node2
+    hostname: besu-node2
+    depends_on:
+      besu-node1:
+        condition: service_healthy
+    volumes:
+      - ./genesis.json:/genesis/genesis.json:ro
+      - ./node2/data:/data
+    ports:
+      - "8546:8546"
+      - "30304:30304"
+    networks:
+      - qbft-network
+    environment:
+      BESU_OPTS: "-Xmx512m"
+      BOOTNODE_ENODE: ${BOOTNODE_ENODE}
+    command:
+      - --data-path=/data
+      - --genesis-file=/genesis/genesis.json
+      - --network-id=2026
+      - --bootnodes=${BOOTNODE_ENODE}
+      - --rpc-http-enabled
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8546
+      - --rpc-http-api=ETH,NET,WEB3,QBFT,ADMIN,TXPOOL
+      - --rpc-http-cors-origins=*
+      - --host-allowlist=*
+      - --p2p-enabled=true
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30304
+      - --min-gas-price=0
+      - --profile=ENTERPRISE
+      - --logging=INFO
+
+  besu-node3:
+    image: hyperledger/besu:25.7.0
+    container_name: besu-node3
+    hostname: besu-node3
+    depends_on:
+      besu-node1:
+        condition: service_healthy
+    volumes:
+      - ./genesis.json:/genesis/genesis.json:ro
+      - ./node3/data:/data
+    ports:
+      - "8547:8547"
+      - "30305:30305"
+    networks:
+      - qbft-network
+    environment:
+      BESU_OPTS: "-Xmx512m"
+      BOOTNODE_ENODE: ${BOOTNODE_ENODE}
+    command:
+      - --data-path=/data
+      - --genesis-file=/genesis/genesis.json
+      - --network-id=2026
+      - --bootnodes=${BOOTNODE_ENODE}
+      - --rpc-http-enabled
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8547
+      - --rpc-http-api=ETH,NET,WEB3,QBFT,ADMIN,TXPOOL
+      - --rpc-http-cors-origins=*
+      - --host-allowlist=*
+      - --p2p-enabled=true
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30305
+      - --min-gas-price=0
+      - --profile=ENTERPRISE
+      - --logging=INFO
+
+  besu-node4:
+    image: hyperledger/besu:25.7.0
+    container_name: besu-node4
+    hostname: besu-node4
+    depends_on:
+      besu-node1:
+        condition: service_healthy
+    volumes:
+      - ./genesis.json:/genesis/genesis.json:ro
+      - ./node4/data:/data
+    ports:
+      - "8548:8548"
+      - "30306:30306"
+    networks:
+      - qbft-network
+    environment:
+      BESU_OPTS: "-Xmx512m"
+      BOOTNODE_ENODE: ${BOOTNODE_ENODE}
+    command:
+      - --data-path=/data
+      - --genesis-file=/genesis/genesis.json
+      - --network-id=2026
+      - --bootnodes=${BOOTNODE_ENODE}
+      - --rpc-http-enabled
+      - --rpc-http-host=0.0.0.0
+      - --rpc-http-port=8548
+      - --rpc-http-api=ETH,NET,WEB3,QBFT,ADMIN,TXPOOL
+      - --rpc-http-cors-origins=*
+      - --host-allowlist=*
+      - --p2p-enabled=true
+      - --p2p-host=0.0.0.0
+      - --p2p-port=30306
+      - --min-gas-price=0
+      - --profile=ENTERPRISE
+      - --logging=INFO
+
+networks:
+  qbft-network:
+    driver: bridge
